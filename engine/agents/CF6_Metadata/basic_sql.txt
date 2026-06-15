@@ -1,0 +1,515 @@
+========================================================================
+BASIC SQL INTERROGATION REPORT
+========================================================================
+Generated: 2026-02-13T00:39:35.324865+00:00
+Database:  CF6_Back_End (schema: finance_data)
+Questions: 20 basic interrogations with SQL, payload, and response.
+Metadata:   Built using CF6_Metadata (e.g. structure.txt).
+
+------------------------------------------------------------------------
+
+========================================================================
+Question 1 of 20
+========================================================================
+
+QUESTION:
+How many customers are in the database?
+
+SQL:
+  SELECT COUNT(*) AS customer_count FROM finance_data.customers;
+
+PAYLOAD:
+  +----------------+
+  | customer_count |
+  +----------------+
+  | 60             |
+  +----------------+
+
+RESPONSE:
+  The result is 60.
+
+========================================================================
+Question 2 of 20
+========================================================================
+
+QUESTION:
+How many accounts exist, and how many of them are active?
+
+SQL:
+  SELECT
+  COUNT(*) AS total_accounts,
+  COUNT(*) FILTER (WHERE status = 'active') AS active_accounts
+  FROM finance_data.accounts;
+
+PAYLOAD:
+  +----------------+-----------------+
+  | total_accounts | active_accounts |
+  +----------------+-----------------+
+  | 100            | 88              |
+  +----------------+-----------------+
+
+RESPONSE:
+  total_accounts: 100 | active_accounts: 88
+
+========================================================================
+Question 3 of 20
+========================================================================
+
+QUESTION:
+What is the total number of transactions recorded?
+
+SQL:
+  SELECT COUNT(*) AS transaction_count FROM finance_data.transactions;
+
+PAYLOAD:
+  +-------------------+
+  | transaction_count |
+  +-------------------+
+  | 1225              |
+  +-------------------+
+
+RESPONSE:
+  The result is 1225.
+
+========================================================================
+Question 4 of 20
+========================================================================
+
+QUESTION:
+What are the distinct account types and how many accounts exist for each type?
+
+SQL:
+  SELECT account_type, COUNT(*) AS count
+  FROM finance_data.accounts
+  GROUP BY account_type
+  ORDER BY count DESC;
+
+PAYLOAD:
+  +--------------+-------+
+  | account_type | count |
+  +--------------+-------+
+  | credit_card  | 27    |
+  | savings      | 27    |
+  | checking     | 25    |
+  | money_market | 21    |
+  +--------------+-------+
+
+RESPONSE:
+  The query returned 4 row(s). See payload table above for details.
+
+========================================================================
+Question 5 of 20
+========================================================================
+
+QUESTION:
+What are the minimum, maximum, and average account balances?
+
+SQL:
+  SELECT
+  MIN(balance) AS min_balance,
+  MAX(balance) AS max_balance,
+  ROUND(AVG(balance)::numeric, 2) AS avg_balance
+  FROM finance_data.accounts;
+
+PAYLOAD:
+  +-------------+-------------+-------------+
+  | min_balance | max_balance | avg_balance |
+  +-------------+-------------+-------------+
+  | -3468.35    | 6816.59     | 1820.16     |
+  +-------------+-------------+-------------+
+
+RESPONSE:
+  min_balance: -3468.35 | max_balance: 6816.59 | avg_balance: 1820.16
+
+========================================================================
+Question 6 of 20
+========================================================================
+
+QUESTION:
+How many loans exist, and how many are active?
+
+SQL:
+  SELECT
+  COUNT(*) AS total_loans,
+  COUNT(*) FILTER (WHERE status = 'active') AS active_loans
+  FROM finance_data.loans;
+
+PAYLOAD:
+  +-------------+--------------+
+  | total_loans | active_loans |
+  +-------------+--------------+
+  | 22          | 16           |
+  +-------------+--------------+
+
+RESPONSE:
+  total_loans: 22 | active_loans: 16
+
+========================================================================
+Question 7 of 20
+========================================================================
+
+QUESTION:
+What is the total principal outstanding for active loans?
+
+SQL:
+  SELECT COALESCE(SUM(principal), 0) AS total_principal
+  FROM finance_data.loans
+  WHERE status = 'active';
+
+PAYLOAD:
+  +-----------------+
+  | total_principal |
+  +-----------------+
+  | 630029.22       |
+  +-----------------+
+
+RESPONSE:
+  The result is 630029.22.
+
+========================================================================
+Question 8 of 20
+========================================================================
+
+QUESTION:
+How many investments are recorded, and what are the investment types with counts?
+
+SQL:
+  SELECT investment_type, COUNT(*) AS count
+  FROM finance_data.investments
+  GROUP BY investment_type
+  ORDER BY count DESC;
+
+PAYLOAD:
+  +-----------------+-------+
+  | investment_type | count |
+  +-----------------+-------+
+  | crypto          | 19    |
+  | bonds           | 15    |
+  | mutual_funds    | 9     |
+  | stocks          | 9     |
+  | etf             | 7     |
+  +-----------------+-------+
+
+RESPONSE:
+  The query returned 5 row(s). See payload table above for details.
+
+========================================================================
+Question 9 of 20
+========================================================================
+
+QUESTION:
+What is the distribution of risk assessment levels (low, medium, high)?
+
+SQL:
+  SELECT risk_level, COUNT(*) AS count
+  FROM finance_data.risk_assessments
+  GROUP BY risk_level
+  ORDER BY count DESC;
+
+PAYLOAD:
+  +------------+-------+
+  | risk_level | count |
+  +------------+-------+
+  | low        | 33    |
+  | medium     | 22    |
+  | high       | 5     |
+  +------------+-------+
+
+RESPONSE:
+  The query returned 3 row(s). See payload table above for details.
+
+========================================================================
+Question 10 of 20
+========================================================================
+
+QUESTION:
+Show five sample customers (first name, last name, email) using the public view.
+
+SQL:
+  SELECT first_name, last_name, email
+  FROM finance_data.customers_public
+  ORDER BY customer_id
+  LIMIT 5;
+
+PAYLOAD:
+  +------------+-----------+---------------------------+
+  | first_name | last_name | email                     |
+  +------------+-----------+---------------------------+
+  | Danielle   | Johnson   | jennifermiles@example.com |
+  | Matthew    | Davis     | jamesshawn@example.com    |
+  | Joseph     | Schaefer  | julie69@example.com       |
+  | Wendy      | Rice      | teresa28@example.org      |
+  | Michael    | Galloway  | allison96@example.org     |
+  +------------+-----------+---------------------------+
+
+RESPONSE:
+  The query returned 5 row(s). See payload table above for details.
+
+========================================================================
+Question 11 of 20
+========================================================================
+
+QUESTION:
+Show five accounts with type, status, and balance, ordered by balance descending.
+
+SQL:
+  SELECT account_id, account_type, status, balance
+  FROM finance_data.accounts
+  ORDER BY balance DESC
+  LIMIT 5;
+
+PAYLOAD:
+  +------------+--------------+--------+---------+
+  | account_id | account_type | status | balance |
+  +------------+--------------+--------+---------+
+  | 30         | credit_card  | active | 6816.59 |
+  | 10         | savings      | active | 6757.62 |
+  | 82         | money_market | closed | 5771.01 |
+  | 88         | checking     | active | 5608.36 |
+  | 36         | money_market | closed | 5163.98 |
+  +------------+--------------+--------+---------+
+
+RESPONSE:
+  The query returned 5 row(s). See payload table above for details.
+
+========================================================================
+Question 12 of 20
+========================================================================
+
+QUESTION:
+What are the five most recent transactions (date, type, amount, account_id)?
+
+SQL:
+  SELECT transaction_date, transaction_type, amount, account_id
+  FROM finance_data.transactions
+  ORDER BY transaction_date DESC
+  LIMIT 5;
+
+PAYLOAD:
+  +---------------------+------------------+---------+------------+
+  | transaction_date    | transaction_type | amount  | account_id |
+  +---------------------+------------------+---------+------------+
+  | 2026-02-12 00:00:00 | payment          | -257.06 | 76         |
+  | 2026-02-11 00:00:00 | deposit          | 139.45  | 93         |
+  | 2026-02-11 00:00:00 | withdrawal       | -372.32 | 93         |
+  | 2026-02-11 00:00:00 | deposit          | 739.22  | 63         |
+  | 2026-02-11 00:00:00 | payment          | -110.01 | 63         |
+  +---------------------+------------------+---------+------------+
+
+RESPONSE:
+  The query returned 5 row(s). See payload table above for details.
+
+========================================================================
+Question 13 of 20
+========================================================================
+
+QUESTION:
+How many transactions are deposits versus withdrawals (or payments/fees)?
+
+SQL:
+  SELECT
+  COUNT(*) FILTER (WHERE transaction_type IN ('deposit', 'transfer_credit', 'opening_balance')) AS inflows,
+  COUNT(*) FILTER (WHERE transaction_type IN ('withdrawal', 'transfer_debit', 'payment', 'fee')) AS outflows
+  FROM finance_data.transactions;
+
+PAYLOAD:
+  +---------+----------+
+  | inflows | outflows |
+  +---------+----------+
+  | 370     | 855      |
+  +---------+----------+
+
+RESPONSE:
+  inflows: 370 | outflows: 855
+
+========================================================================
+Question 14 of 20
+========================================================================
+
+QUESTION:
+Which customers have at least one loan? Show customer_id and loan count.
+
+SQL:
+  SELECT customer_id, COUNT(*) AS loan_count
+  FROM finance_data.loans
+  GROUP BY customer_id
+  ORDER BY loan_count DESC
+  LIMIT 10;
+
+PAYLOAD:
+  +-------------+------------+
+  | customer_id | loan_count |
+  +-------------+------------+
+  | 11          | 1          |
+  | 9           | 1          |
+  | 26          | 1          |
+  | 30          | 1          |
+  | 3           | 1          |
+  | 17          | 1          |
+  | 28          | 1          |
+  | 5           | 1          |
+  | 54          | 1          |
+  | 60          | 1          |
+  +-------------+------------+
+
+RESPONSE:
+  The query returned 10 row(s). See payload table above for details.
+
+========================================================================
+Question 15 of 20
+========================================================================
+
+QUESTION:
+What is the total current value of investments by investment type?
+
+SQL:
+  SELECT investment_type, COALESCE(SUM(current_value), 0) AS total_value
+  FROM finance_data.investments
+  GROUP BY investment_type
+  ORDER BY total_value DESC;
+
+PAYLOAD:
+  +-----------------+-------------+
+  | investment_type | total_value |
+  +-----------------+-------------+
+  | crypto          | 50027.88    |
+  | bonds           | 48981.55    |
+  | stocks          | 27650.7     |
+  | mutual_funds    | 23997.3     |
+  | etf             | 18527.48    |
+  +-----------------+-------------+
+
+RESPONSE:
+  The query returned 5 row(s). See payload table above for details.
+
+========================================================================
+Question 16 of 20
+========================================================================
+
+QUESTION:
+How many accounts have a negative balance?
+
+SQL:
+  SELECT COUNT(*) AS negative_balance_count
+  FROM finance_data.accounts
+  WHERE balance < 0;
+
+PAYLOAD:
+  +------------------------+
+  | negative_balance_count |
+  +------------------------+
+  | 21                     |
+  +------------------------+
+
+RESPONSE:
+  The result is 21.
+
+========================================================================
+Question 17 of 20
+========================================================================
+
+QUESTION:
+How many accounts does each customer have? Show customer_id and account count (top 10).
+
+SQL:
+  SELECT customer_id, COUNT(*) AS account_count
+  FROM finance_data.accounts
+  GROUP BY customer_id
+  ORDER BY account_count DESC
+  LIMIT 10;
+
+PAYLOAD:
+  +-------------+---------------+
+  | customer_id | account_count |
+  +-------------+---------------+
+  | 52          | 4             |
+  | 5           | 4             |
+  | 58          | 4             |
+  | 43          | 4             |
+  | 38          | 4             |
+  | 26          | 3             |
+  | 48          | 3             |
+  | 35          | 3             |
+  | 46          | 3             |
+  | 15          | 3             |
+  +-------------+---------------+
+
+RESPONSE:
+  The query returned 10 row(s). See payload table above for details.
+
+========================================================================
+Question 18 of 20
+========================================================================
+
+QUESTION:
+What is the average risk score by risk level?
+
+SQL:
+  SELECT risk_level, ROUND(AVG(score)::numeric, 2) AS avg_score
+  FROM finance_data.risk_assessments
+  GROUP BY risk_level
+  ORDER BY avg_score DESC;
+
+PAYLOAD:
+  +------------+-----------+
+  | risk_level | avg_score |
+  +------------+-----------+
+  | low        | 82.0      |
+  | medium     | 53.14     |
+  | high       | 20.2      |
+  +------------+-----------+
+
+RESPONSE:
+  The query returned 3 row(s). See payload table above for details.
+
+========================================================================
+Question 19 of 20
+========================================================================
+
+QUESTION:
+Which account types have the highest total balance? Show top three.
+
+SQL:
+  SELECT account_type, SUM(balance) AS total_balance
+  FROM finance_data.accounts
+  GROUP BY account_type
+  ORDER BY total_balance DESC
+  LIMIT 3;
+
+PAYLOAD:
+  +--------------+---------------+
+  | account_type | total_balance |
+  +--------------+---------------+
+  | checking     | 49729.56      |
+  | savings      | 48157.89      |
+  | credit_card  | 43273.09      |
+  +--------------+---------------+
+
+RESPONSE:
+  The query returned 3 row(s). See payload table above for details.
+
+========================================================================
+Question 20 of 20
+========================================================================
+
+QUESTION:
+How many risk assessments have a score below 50?
+
+SQL:
+  SELECT COUNT(*) AS low_score_count
+  FROM finance_data.risk_assessments
+  WHERE score < 50;
+
+PAYLOAD:
+  +-----------------+
+  | low_score_count |
+  +-----------------+
+  | 15              |
+  +-----------------+
+
+RESPONSE:
+  The result is 15.
+
+========================================================================
+END OF BASIC SQL REPORT
+========================================================================

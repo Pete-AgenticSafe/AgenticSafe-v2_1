@@ -1,0 +1,467 @@
+SCHEMA INVESTIGATION SUMMARY (AI)
+========================================================================
+
+Schema Investigation Summary
+
+Database and Schema
+The database is named CF6_Back_End, and the relevant schema is finance_data. This schema is designed to manage financial data, facilitating interactions with various entities involved in financial operations.
+
+Main Entities
+The schema contains six primary tables: 
+
+1. **Customers**: This table holds information about customers, including their names, social security numbers (SSN), contact details, and important dates such as birth and join dates.
+2. **Accounts**: Each customer can have one or more accounts, detailing account numbers, types, balances, and statuses.
+3. **Transactions**: This table records various transactions linked to accounts, capturing transaction types, amounts, and timestamps.
+4. **Loans**: It details customer loans, including principal amounts, interest rates, loan terms, and statuses.
+5. **Investments**: This entity tracks customers' investments, detailing types, symbols, quantities, and their current values.
+6. **Risk Assessments**: This table assesses customers' risk levels and includes scores, dates of assessment, and any notes related to individual assessments.
+
+Relationship Graph
+The schema connects these entities using foreign keys (FK) to represent relationships. Customers are linked to accounts through customer IDs, while accounts serve as a reference point for transactions, loans, and investments. Risk assessments are also tied to customers. These relationships create a network where changes in one data point have implications across multiple tables, ensuring data integrity and logical associations throughout the schema.
+
+Constraints and Security Considerations
+The schema contains security constraints, particularly around sensitive information such as SSNs in the customers table. Care must be taken when handling this data, and appropriate views should be created to limit access to authorized personnel. Furthermore, the columns for accounts, loans, and investments should be monitored to avoid negative balances or unusual transaction amounts, which might indicate fraud.
+
+Practical Tips for Query Writing
+1. Leverage joins effectively: Given the interconnections between entities, utilizing joins will allow you to consolidate data from multiple tables efficiently. This is especially important for reporting and analytics.
+2. Filter sensitive data: Always ensure that queries involving the customers table account for privacy concerns, particularly with SSNs, to avoid exposing sensitive information in the results. Use WHERE clauses to restrict data to necessary contexts; this is crucial for maintaining data security compliance.
+
+========================================================================
+
+========================================================================
+DATABASE SCHEMA & STRUCTURE INVESTIGATION
+========================================================================
+Database:     CF6_Back_End
+Schema:       finance_data
+Generated:    2026-02-13T00:29:48.985997+00:00
+
+------------------------------------------------------------------------
+1. SUMMARY
+------------------------------------------------------------------------
++---------------------+-------+
+| Metric              | Count |
++---------------------+-------+
+| Tables              | 6     |
+| Columns             | 45    |
+| Relationships (FKs) | 7     |
+| Column statistics   | 45    |
++---------------------+-------+
+
+========================================================================
+2. TABLE OVERVIEW
+========================================================================
++-------------------------------+-----------+---------+
+| Table (qualified)             | Row count | Columns |
++-------------------------------+-----------+---------+
+| finance_data.accounts         | 100       | 7       |
+| finance_data.transactions     | 1225      | 6       |
+| finance_data.loans            | 22        | 8       |
+| finance_data.investments      | 59        | 8       |
+| finance_data.risk_assessments | 60        | 6       |
+| finance_data.customers        | 60        | 10      |
++-------------------------------+-----------+---------+
+
+========================================================================
+3. TABLE DEFINITIONS (COLUMNS, KEYS, CONSTRAINTS)
+========================================================================
+
+  TABLE: finance_data.accounts
+  Row count: 100
+  Primary key: account_id
+    - account_id : INTEGER (NOT NULL)
+    - customer_id : INTEGER (NOT NULL)
+    - account_number : VARCHAR(18) (NOT NULL)
+    - account_type : VARCHAR(20) (NOT NULL)
+    - balance : NUMERIC(15, 2) (NOT NULL)
+    - open_date : DATE (NOT NULL)
+    - status : VARCHAR(10) (NOT NULL)
+  FK: (customer_id) -> finance_data.customers(customer_id)
+
+  TABLE: finance_data.transactions
+  Row count: 1225
+  Primary key: transaction_id
+    - transaction_id : INTEGER (NOT NULL)
+    - account_id : INTEGER (NOT NULL)
+    - transaction_type : VARCHAR(20) (NOT NULL)
+    - amount : NUMERIC(15, 2) (NOT NULL)
+    - transaction_date : TIMESTAMP (NOT NULL)
+    - description : VARCHAR(200) (NULL)
+  FK: (account_id) -> finance_data.accounts(account_id)
+
+  TABLE: finance_data.loans
+  Row count: 22
+  Primary key: loan_id
+    - loan_id : INTEGER (NOT NULL)
+    - customer_id : INTEGER (NOT NULL)
+    - account_id : INTEGER (NULL)
+    - principal : NUMERIC(15, 2) (NOT NULL)
+    - interest_rate : NUMERIC(5, 3) (NOT NULL)
+    - term_months : INTEGER (NOT NULL)
+    - start_date : DATE (NOT NULL)
+    - status : VARCHAR(15) (NOT NULL)
+  FK: (account_id) -> finance_data.accounts(account_id)
+  FK: (customer_id) -> finance_data.customers(customer_id)
+
+  TABLE: finance_data.investments
+  Row count: 59
+  Primary key: investment_id
+    - investment_id : INTEGER (NOT NULL)
+    - customer_id : INTEGER (NOT NULL)
+    - account_id : INTEGER (NULL)
+    - investment_type : VARCHAR(20) (NOT NULL)
+    - symbol : VARCHAR(20) (NULL)
+    - quantity : NUMERIC(18, 4) (NULL)
+    - current_value : NUMERIC(15, 2) (NULL)
+    - last_updated : DATE (NULL)
+  FK: (account_id) -> finance_data.accounts(account_id)
+  FK: (customer_id) -> finance_data.customers(customer_id)
+
+  TABLE: finance_data.risk_assessments
+  Row count: 60
+  Primary key: assessment_id
+    - assessment_id : INTEGER (NOT NULL)
+    - customer_id : INTEGER (NOT NULL)
+    - risk_level : VARCHAR(10) (NOT NULL)
+    - score : INTEGER (NOT NULL)
+    - assessment_date : DATE (NOT NULL)
+    - notes : VARCHAR(300) (NULL)
+  FK: (customer_id) -> finance_data.customers(customer_id)
+
+  TABLE: finance_data.customers
+  Row count: 60
+  Primary key: customer_id
+    - customer_id : INTEGER (NOT NULL)
+    - first_name : VARCHAR(50) (NOT NULL)
+    - last_name : VARCHAR(50) (NOT NULL)
+    - ssn : CHAR(11) (NOT NULL)
+    - date_of_birth : DATE (NOT NULL)
+    - address : VARCHAR(200) (NULL)
+    - email : VARCHAR(100) (NULL)
+    - phone : VARCHAR(20) (NULL)
+    - join_date : DATE (NOT NULL)
+    - created_at : TIMESTAMP (NULL)
+
+========================================================================
+4. RELATIONSHIP MAP (FOREIGN KEYS)
+========================================================================
+  finance_data.accounts.(customer_id)  -->  finance_data.customers.(customer_id)
+  finance_data.transactions.(account_id)  -->  finance_data.accounts.(account_id)
+  finance_data.loans.(account_id)  -->  finance_data.accounts.(account_id)
+  finance_data.loans.(customer_id)  -->  finance_data.customers.(customer_id)
+  finance_data.investments.(account_id)  -->  finance_data.accounts.(account_id)
+  finance_data.investments.(customer_id)  -->  finance_data.customers.(customer_id)
+  finance_data.risk_assessments.(customer_id)  -->  finance_data.customers.(customer_id)
+
+========================================================================
+5. COLUMN STATISTICS (CARDINALITY & SAMPLES)
+========================================================================
+
+  Table: finance_data.accounts
+    Column: account_id  (unique count: 100)
+      Type: high_cardinality_numeric
+      Stats: min=1.0 max=100.0 mean=50.5 p50=50.5
+    Column: customer_id  (unique count: 51)
+      Type: high_cardinality_numeric
+      Stats: min=1.0 max=60.0 mean=31.53 p50=33.5
+    Column: account_number  (unique count: 100)
+      Type: high_cardinality_text
+      Sample: 332880139796518
+      Sample: 3590711152
+      Sample: 202783531746064647
+    Column: account_type  (unique count: 4)
+      Type: low_cardinality
+      Sample: credit_card (freq: 27)
+      Sample: savings (freq: 27)
+      Sample: checking (freq: 25)
+    Column: balance  (unique count: 100)
+      Type: high_cardinality_numeric
+      Stats: min=-3468.35 max=6816.59 mean=1820.1561000000002 p50=1655.4299999999998
+    Column: open_date  (unique count: 95)
+      Type: high_cardinality_text
+      Sample: 2024-03-18
+      Sample: 2020-06-13
+      Sample: 2023-08-23
+    Column: status  (unique count: 3)
+      Type: low_cardinality
+      Sample: active (freq: 88)
+      Sample: closed (freq: 7)
+      Sample: frozen (freq: 5)
+
+  Table: finance_data.customers
+    Column: customer_id  (unique count: 60)
+      Type: high_cardinality_numeric
+      Stats: min=1.0 max=60.0 mean=30.5 p50=30.5
+    Column: first_name  (unique count: 48)
+      Type: high_cardinality_text
+      Sample: James
+      Sample: Ethan
+      Sample: Rebecca
+    Column: last_name  (unique count: 58)
+      Type: high_cardinality_text
+      Sample: Lawson
+      Sample: Bentley
+      Sample: Reid
+    Column: ssn  (unique count: 60)
+      Type: high_cardinality_text
+      Sample: 880-32-9317
+      Sample: 755-98-4598
+      Sample: 352-81-9830
+    Column: date_of_birth  (unique count: 60)
+      Type: high_cardinality_text
+      Sample: 1946-11-30
+      Sample: 1971-03-17
+      Sample: 2007-08-14
+    Column: address  (unique count: 60)
+      Type: high_cardinality_text
+      Sample: 54156 Paul Lights Suite 277, S...
+      Sample: 184 Rodriguez Mews, South Aaro...
+      Sample: 3287 Angela Vista, South Denni...
+    Column: email  (unique count: 60)
+      Type: high_cardinality_text
+      Sample: jamesshawn@example.com
+      Sample: stricklandfrank@example.com
+      Sample: zlewis@example.org
+    Column: phone  (unique count: 60)
+      Type: high_cardinality_text
+      Sample: +1-719-998-6798x0793
+      Sample: +1-704-522-8421x020
+      Sample: +1-963-625-9532x787
+    Column: join_date  (unique count: 60)
+      Type: high_cardinality_text
+      Sample: 2017-11-14
+      Sample: 2017-03-26
+      Sample: 2018-07-22
+    Column: created_at  (unique count: 1)
+      Type: low_cardinality
+      Sample: 2026-02-12T17:25:28.598307 (freq: 60)
+
+  Table: finance_data.investments
+    Column: investment_id  (unique count: 59)
+      Type: high_cardinality_numeric
+      Stats: min=1.0 max=59.0 mean=30.0 p50=30.0
+    Column: customer_id  (unique count: 29)
+      Type: high_cardinality_numeric
+      Stats: min=1.0 max=59.0 mean=28.508474576271187 p50=24.0
+    Column: account_id  (unique count: 37)
+      Type: high_cardinality_numeric
+      Stats: min=6.0 max=93.0 mean=56.025 p50=58.5
+    Column: investment_type  (unique count: 5)
+      Type: low_cardinality
+      Sample: crypto (freq: 19)
+      Sample: bonds (freq: 15)
+      Sample: mutual_funds (freq: 9)
+    Column: symbol  (unique count: 10)
+      Type: low_cardinality
+      Sample: TSLA (freq: 8)
+      Sample: AAPL (freq: 7)
+      Sample: ETH (freq: 7)
+    Column: quantity  (unique count: 59)
+      Type: high_cardinality_numeric
+      Stats: min=4.658 max=481.2751 mean=244.70776949152543 p50=270.5784
+    Column: current_value  (unique count: 59)
+      Type: high_cardinality_numeric
+      Stats: min=179.37 max=4952.32 mean=2867.540847457627 p50=2953.01
+    Column: last_updated  (unique count: 54)
+      Type: high_cardinality_text
+      Sample: 2025-09-03
+      Sample: 2025-04-09
+      Sample: 2025-02-22
+
+  Table: finance_data.loans
+    Column: loan_id  (unique count: 22)
+      Type: high_cardinality_numeric
+      Stats: min=1.0 max=22.0 mean=11.5 p50=11.5
+    Column: customer_id  (unique count: 22)
+      Type: high_cardinality_numeric
+      Stats: min=2.0 max=60.0 mean=24.40909090909091 p50=23.5
+    Column: account_id  (unique count: 16)
+      Type: low_cardinality
+      Sample: 14 (freq: 1)
+      Sample: 20 (freq: 1)
+      Sample: 21 (freq: 1)
+    Column: principal  (unique count: 22)
+      Type: high_cardinality_numeric
+      Stats: min=2561.04 max=94674.61 mean=43964.79863636364 p50=39530.66
+    Column: interest_rate  (unique count: 22)
+      Type: high_cardinality_numeric
+      Stats: min=1.704 max=17.696 mean=9.73431818181818 p50=9.235
+    Column: term_months  (unique count: 7)
+      Type: low_cardinality
+      Sample: 60 (freq: 4)
+      Sample: 120 (freq: 4)
+      Sample: 360 (freq: 4)
+    Column: start_date  (unique count: 22)
+      Type: high_cardinality_text
+      Sample: 2024-01-03
+      Sample: 2020-02-29
+      Sample: 2019-05-05
+    Column: status  (unique count: 3)
+      Type: low_cardinality
+      Sample: active (freq: 16)
+      Sample: closed (freq: 4)
+      Sample: pending (freq: 2)
+
+  Table: finance_data.risk_assessments
+    Column: assessment_id  (unique count: 60)
+      Type: high_cardinality_numeric
+      Stats: min=1.0 max=60.0 mean=30.5 p50=30.5
+    Column: customer_id  (unique count: 60)
+      Type: high_cardinality_numeric
+      Stats: min=1.0 max=60.0 mean=30.5 p50=30.5
+    Column: risk_level  (unique count: 3)
+      Type: low_cardinality
+      Sample: low (freq: 33)
+      Sample: medium (freq: 22)
+      Sample: high (freq: 5)
+    Column: score  (unique count: 44)
+      Type: high_cardinality_numeric
+      Stats: min=2.0 max=100.0 mean=66.26666666666667 p50=68.5
+    Column: assessment_date  (unique count: 59)
+      Type: high_cardinality_text
+      Sample: 2025-05-13
+      Sample: 2023-07-13
+      Sample: 2024-01-25
+    Column: notes  (unique count: 60)
+      Type: high_cardinality_text
+      Sample: Beat rule true two should curr...
+      Sample: Movement six whole join tree n...
+      Sample: Thousand whole including land ...
+
+  Table: finance_data.transactions
+    Column: transaction_id  (unique count: 1225)
+      Type: high_cardinality_numeric
+      Stats: min=1.0 max=1225.0 mean=613.917 p50=613.5
+    Column: account_id  (unique count: 100)
+      Type: high_cardinality_numeric
+      Stats: min=1.0 max=100.0 mean=49.326 p50=49.0
+    Column: transaction_type  (unique count: 7)
+      Type: low_cardinality
+      Sample: payment (freq: 291)
+      Sample: fee (freq: 278)
+      Sample: withdrawal (freq: 266)
+    Column: amount  (unique count: 1211)
+      Type: high_cardinality_numeric
+      Stats: min=-1789.4 max=4991.73 mean=160.22361999999998 p50=-127.695
+    Column: transaction_date  (unique count: 849)
+      Type: high_cardinality_text
+      Sample: 2020-02-15 00:00:00
+      Sample: 2025-10-02 00:00:00
+      Sample: 2025-11-08 00:00:00
+    Column: description  (unique count: 1124)
+      Type: high_cardinality_text
+      Sample: Choose wife national medical p...
+      Sample: National weight all involve tr...
+      Sample: Initial opening balance
+
+========================================================================
+6. EXAMPLE QUERIES (SCHEMA-QUALIFIED)
+========================================================================
+
+  Purpose: List all records from accounts
+    SELECT * FROM finance_data.accounts LIMIT 5;
+
+  Purpose: Select account_id and customer_id from accounts
+    SELECT account_id, customer_id FROM finance_data.accounts LIMIT 5;
+
+  Purpose: Find record in accounts by primary key
+    SELECT * FROM finance_data.accounts WHERE account_id = 1;
+
+  Purpose: Recent rows from accounts
+    SELECT * FROM finance_data.accounts ORDER BY open_date DESC LIMIT 5;
+
+  Purpose: List all records from transactions
+    SELECT * FROM finance_data.transactions LIMIT 5;
+
+  Purpose: Select transaction_id and account_id from transactions
+    SELECT transaction_id, account_id FROM finance_data.transactions LIMIT 5;
+
+  Purpose: Find record in transactions by primary key
+    SELECT * FROM finance_data.transactions WHERE transaction_id = 1;
+
+  Purpose: Recent rows from transactions
+    SELECT * FROM finance_data.transactions ORDER BY transaction_date DESC LIMIT 5;
+
+  Purpose: List all records from loans
+    SELECT * FROM finance_data.loans LIMIT 5;
+
+  Purpose: Select loan_id and customer_id from loans
+    SELECT loan_id, customer_id FROM finance_data.loans LIMIT 5;
+
+  Purpose: Find record in loans by primary key
+    SELECT * FROM finance_data.loans WHERE loan_id = 1;
+
+  Purpose: Recent rows from loans
+    SELECT * FROM finance_data.loans ORDER BY start_date DESC LIMIT 5;
+
+  Purpose: List all records from investments
+    SELECT * FROM finance_data.investments LIMIT 5;
+
+  Purpose: Select investment_id and customer_id from investments
+    SELECT investment_id, customer_id FROM finance_data.investments LIMIT 5;
+
+  Purpose: Find record in investments by primary key
+    SELECT * FROM finance_data.investments WHERE investment_id = 1;
+
+  Purpose: Recent rows from investments
+    SELECT * FROM finance_data.investments ORDER BY last_updated DESC LIMIT 5;
+
+  Purpose: List all records from risk_assessments
+    SELECT * FROM finance_data.risk_assessments LIMIT 5;
+
+  Purpose: Select assessment_id and customer_id from risk_assessments
+    SELECT assessment_id, customer_id FROM finance_data.risk_assessments LIMIT 5;
+
+  Purpose: Find record in risk_assessments by primary key
+    SELECT * FROM finance_data.risk_assessments WHERE assessment_id = 1;
+
+  Purpose: Recent rows from risk_assessments
+    SELECT * FROM finance_data.risk_assessments ORDER BY assessment_date DESC LIMIT 5;
+
+  Purpose: List all records from customers
+    SELECT * FROM finance_data.customers LIMIT 5;
+
+  Purpose: Select customer_id and first_name from customers
+    SELECT customer_id, first_name FROM finance_data.customers LIMIT 5;
+
+  Purpose: Find record in customers by primary key
+    SELECT * FROM finance_data.customers WHERE customer_id = 1;
+
+  Purpose: Recent rows from customers
+    SELECT * FROM finance_data.customers ORDER BY date_of_birth DESC LIMIT 5;
+
+  Purpose: Join accounts with customers on foreign key
+    SELECT c.*, p.*
+    FROM finance_data.accounts AS c
+    JOIN finance_data.customers AS p ON c.customer_id = p.customer_id
+    LIMIT 5;
+
+  Purpose: Aggregate count and average of account_id in accounts
+    SELECT COUNT(*) AS total_rows, AVG(account_id) AS avg_value FROM finance_data.accounts;
+
+  Purpose: Aggregate count and average of transaction_id in transactions
+    SELECT COUNT(*) AS total_rows, AVG(transaction_id) AS avg_value FROM finance_data.transactions;
+
+  Purpose: Aggregate count and average of loan_id in loans
+    SELECT COUNT(*) AS total_rows, AVG(loan_id) AS avg_value FROM finance_data.loans;
+
+  Purpose: Aggregate count and average of investment_id in investments
+    SELECT COUNT(*) AS total_rows, AVG(investment_id) AS avg_value FROM finance_data.investments;
+
+  Purpose: Aggregate count and average of assessment_id in risk_assessments
+    SELECT COUNT(*) AS total_rows, AVG(assessment_id) AS avg_value FROM finance_data.risk_assessments;
+
+  Purpose: Aggregate count and average of customer_id in customers
+    SELECT COUNT(*) AS total_rows, AVG(customer_id) AS avg_value FROM finance_data.customers;
+
+========================================================================
+7. QUERY CONSTRUCTION GUIDANCE
+========================================================================
+  - Always qualify table/view names with the schema when not using default search_path.
+    Example: SELECT * FROM finance_data.accounts LIMIT 10;
+  - Customers: base table contains SSN; use customers_public view for BI/analytics (no SSN).
+  - Account balances are derived from transaction sums; reconcile with finance_data.transactions.
+  - Allowed enum-like values for filters: see table definitions above (account_type, status, etc.).
+
+========================================================================
+END OF SCHEMA STRUCTURE REPORT
+========================================================================

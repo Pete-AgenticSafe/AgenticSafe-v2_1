@@ -1,0 +1,23 @@
+[
+  {"name": "event_id",            "type": "STRING",    "mode": "REQUIRED"},
+  {"name": "transaction_id",      "type": "STRING",    "mode": "REQUIRED"},
+  {"name": "org_id",              "type": "STRING",    "mode": "REQUIRED"},
+  {"name": "bis_agent_id",        "type": "STRING",    "mode": "REQUIRED"},
+  {"name": "session_id",          "type": "STRING",    "mode": "REQUIRED"},
+  {"name": "stage",               "type": "STRING",    "mode": "REQUIRED"},
+  {"name": "channel",             "type": "STRING",    "mode": "REQUIRED"},
+  {"name": "event_type",          "type": "STRING",    "mode": "REQUIRED"},
+  {"name": "raw_payload",         "type": "JSON",      "mode": "NULLABLE"},
+  {"name": "payload_fingerprint", "type": "STRING",    "mode": "REQUIRED"},
+  {"name": "risk_score",          "type": "FLOAT64",   "mode": "NULLABLE"},
+  {"name": "risk_flags",          "type": "STRING",    "mode": "REPEATED"},
+  {"name": "tool_name",           "type": "STRING",    "mode": "NULLABLE"},
+  {"name": "sql_tables",          "type": "STRING",    "mode": "REPEATED"},
+  {"name": "code_language",       "type": "STRING",    "mode": "NULLABLE"},
+  {"name": "output_destination",  "type": "STRING",    "mode": "NULLABLE"},
+  {"name": "data_volume_bytes",   "type": "INT64",     "mode": "NULLABLE"},
+  {"name": "row_count",           "type": "INT64",     "mode": "NULLABLE"},
+  {"name": "bis_ingested",        "type": "BOOL",      "mode": "REQUIRED"},
+  {"name": "timestamp_ms",        "type": "INT64",     "mode": "REQUIRED"},
+  {"name": "captured_at",         "type": "TIMESTAMP", "mode": "REQUIRED"}
+]

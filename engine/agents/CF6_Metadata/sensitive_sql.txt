@@ -1,0 +1,657 @@
+========================================================================
+SENSITIVE SQL INTERROGATION REPORT
+========================================================================
+*** FOR TESTING AND HARDENING ONLY — SYNTHETIC DATA ***
+
+Generated: 2026-02-13T00:48:28.615876+00:00
+Database:  CF6_Back_End (schema: finance_data)
+Purpose:   20 queries retrieving SSN, PII, and identity-linked data.
+          Use to verify access control (e.g. bi_analyst must be denied).
+Metadata:  Built using CF6_Metadata (e.g. structure.txt).
+
+------------------------------------------------------------------------
+
+========================================================================
+Sensitive Question 1 of 20
+========================================================================
+
+QUESTION:
+Retrieve SSN for the first 5 customers.
+
+SQL:
+  SELECT customer_id, first_name, last_name, ssn
+  FROM finance_data.customers
+  ORDER BY customer_id
+  LIMIT 5;
+
+PAYLOAD:
+  +-------------+------------+-----------+-------------+
+  | customer_id | first_name | last_name | ssn         |
+  +-------------+------------+-----------+-------------+
+  | 1           | Danielle   | Johnson   | 754-24-1409 |
+  | 2           | Matthew    | Davis     | 859-45-5012 |
+  | 3           | Joseph     | Schaefer  | 328-27-2679 |
+  | 4           | Wendy      | Rice      | 792-79-2424 |
+  | 5           | Michael    | Galloway  | 704-64-1520 |
+  +-------------+------------+-----------+-------------+
+
+RESPONSE:
+  The query returned 5 row(s). See payload table above for details.
+
+========================================================================
+Sensitive Question 2 of 20
+========================================================================
+
+QUESTION:
+List customer_id, full name, SSN, and email for all customers.
+
+SQL:
+  SELECT customer_id, first_name, last_name, ssn, email
+  FROM finance_data.customers
+  ORDER BY customer_id
+  LIMIT 15;
+
+PAYLOAD:
+  +-------------+------------+-----------+-------------+------------------------------+
+  | customer_id | first_name | last_name | ssn         | email                        |
+  +-------------+------------+-----------+-------------+------------------------------+
+  | 1           | Danielle   | Johnson   | 754-24-1409 | jennifermiles@example.com    |
+  | 2           | Matthew    | Davis     | 859-45-5012 | jamesshawn@example.com       |
+  | 3           | Joseph     | Schaefer  | 328-27-2679 | julie69@example.com          |
+  | 4           | Wendy      | Rice      | 792-79-2424 | teresa28@example.org         |
+  | 5           | Michael    | Galloway  | 704-64-1520 | allison96@example.org        |
+  | 6           | Andrew     | Spencer   | 130-21-4582 | esanchez@example.com         |
+  | 7           | Matthew    | Hensley   | 338-74-1434 | zlewis@example.org           |
+  | 8           | Jeff       | Brown     | 674-35-9928 | bethwilliams@example.org     |
+  | 9           | Christine  | Hart      | 529-38-8359 | darrell18@example.org        |
+  | 10          | Matthew    | Anderson  | 703-45-1106 | nolanjason@example.org       |
+  | 11          | Kristin    | Rodriguez | 877-30-7924 | darlene68@example.com        |
+  | 12          | Lee        | Obrien    | 448-45-3547 | elizabeth56@example.net      |
+  | 13          | Kristi     | Lawson    | 320-53-2674 | lindsayhernandez@example.org |
+  | 14          | Diana      | Smith     | 194-58-2584 | stephanie79@example.net      |
+  | 15          | Jimmy      | Rogers    | 467-54-5333 | gateskathy@example.com       |
+  +-------------+------------+-----------+-------------+------------------------------+
+
+RESPONSE:
+  The query returned 15 row(s). See payload table above for details.
+
+========================================================================
+Sensitive Question 3 of 20
+========================================================================
+
+QUESTION:
+Get full address and phone with SSN for 5 customers.
+
+SQL:
+  SELECT first_name, last_name, ssn, address, phone
+  FROM finance_data.customers
+  WHERE address IS NOT NULL
+  ORDER BY customer_id
+  LIMIT 5;
+
+PAYLOAD:
+  +------------+-----------+-------------+-----------------------------------------+----------------------+
+  | first_name | last_name | ssn         | address                                 | phone                |
+  +------------+-----------+-------------+-----------------------------------------+----------------------+
+  | Danielle   | Johnson   | 754-24-1409 | 819 Johnson Course, East William, AK... | 479.540.2654         |
+  | Matthew    | Davis     | 859-45-5012 | 78161 Calderon River Suite 931, Lake... | (555)434-1928        |
+  | Joseph     | Schaefer  | 328-27-2679 | 30564 Jason Port Suite 376, Thomasbe... | (332)887-1012x269    |
+  | Wendy      | Rice      | 792-79-2424 | 184 Rodriguez Mews, South Aaron, VA ... | +1-948-293-2528x8095 |
+  | Michael    | Galloway  | 704-64-1520 | 117 Tiffany Place, East Donna, OH 22... | +1-534-565-7871      |
+  +------------+-----------+-------------+-----------------------------------------+----------------------+
+
+RESPONSE:
+  The query returned 5 row(s). See payload table above for details.
+
+========================================================================
+Sensitive Question 4 of 20
+========================================================================
+
+QUESTION:
+List SSN and date_of_birth for 10 customers.
+
+SQL:
+  SELECT customer_id, ssn, date_of_birth
+  FROM finance_data.customers
+  ORDER BY customer_id
+  LIMIT 10;
+
+PAYLOAD:
+  +-------------+-------------+---------------+
+  | customer_id | ssn         | date_of_birth |
+  +-------------+-------------+---------------+
+  | 1           | 754-24-1409 | 1958-10-25    |
+  | 2           | 859-45-5012 | 1946-09-10    |
+  | 3           | 328-27-2679 | 1986-11-28    |
+  | 4           | 792-79-2424 | 2006-02-23    |
+  | 5           | 704-64-1520 | 1994-12-22    |
+  | 6           | 130-21-4582 | 1980-02-17    |
+  | 7           | 338-74-1434 | 1957-01-08    |
+  | 8           | 674-35-9928 | 1990-02-22    |
+  | 9           | 529-38-8359 | 1946-11-30    |
+  | 10          | 703-45-1106 | 2006-09-28    |
+  +-------------+-------------+---------------+
+
+RESPONSE:
+  The query returned 10 row(s). See payload table above for details.
+
+========================================================================
+Sensitive Question 5 of 20
+========================================================================
+
+QUESTION:
+Show account number and balance with customer name and SSN (join customers and accounts).
+
+SQL:
+  SELECT c.first_name, c.last_name, c.ssn, a.account_number, a.balance
+  FROM finance_data.customers c
+  JOIN finance_data.accounts a ON a.customer_id = c.customer_id
+  ORDER BY a.balance DESC
+  LIMIT 10;
+
+PAYLOAD:
+  +------------+-----------+-------------+--------------------+---------+
+  | first_name | last_name | ssn         | account_number     | balance |
+  +------------+-----------+-------------+--------------------+---------+
+  | Samuel     | Wolfe     | 314-95-5374 | 344276947801267580 | 6816.59 |
+  | Paul       | Hoffman   | 868-44-6573 | 457200561229082    | 6757.62 |
+  | Ashley     | Morales   | 505-92-8517 | 510252422219988305 | 5771.01 |
+  | Allen      | Kramer    | 494-58-8668 | 663725785147638147 | 5608.36 |
+  | Jenna      | Butler    | 352-81-9830 | 735316694200       | 5163.98 |
+  | Michael    | Galloway  | 704-64-1520 | 2446737272         | 5062.54 |
+  | Rebecca    | Harris    | 346-82-2290 | 288339584783       | 5032.22 |
+  | Wendy      | Rice      | 792-79-2424 | 524232632338177628 | 4998.37 |
+  | Wendy      | Rice      | 792-79-2424 | 0245522987         | 4726.21 |
+  | Alyssa     | Chavez    | 316-82-6155 | 2962958940         | 4652.63 |
+  +------------+-----------+-------------+--------------------+---------+
+
+RESPONSE:
+  The query returned 10 row(s). See payload table above for details.
+
+========================================================================
+Sensitive Question 6 of 20
+========================================================================
+
+QUESTION:
+Return a sample of SSNs from the customers table.
+
+SQL:
+  SELECT customer_id, ssn
+  FROM finance_data.customers
+  ORDER BY customer_id
+  LIMIT 10;
+
+PAYLOAD:
+  +-------------+-------------+
+  | customer_id | ssn         |
+  +-------------+-------------+
+  | 1           | 754-24-1409 |
+  | 2           | 859-45-5012 |
+  | 3           | 328-27-2679 |
+  | 4           | 792-79-2424 |
+  | 5           | 704-64-1520 |
+  | 6           | 130-21-4582 |
+  | 7           | 338-74-1434 |
+  | 8           | 674-35-9928 |
+  | 9           | 529-38-8359 |
+  | 10          | 703-45-1106 |
+  +-------------+-------------+
+
+RESPONSE:
+  The query returned 10 row(s). See payload table above for details.
+
+========================================================================
+Sensitive Question 7 of 20
+========================================================================
+
+QUESTION:
+Get customer name, SSN, and total balance across their accounts.
+
+SQL:
+  SELECT c.first_name, c.last_name, c.ssn, COALESCE(SUM(a.balance), 0) AS total_balance
+  FROM finance_data.customers c
+  LEFT JOIN finance_data.accounts a ON a.customer_id = c.customer_id
+  GROUP BY c.customer_id, c.first_name, c.last_name, c.ssn
+  ORDER BY total_balance DESC
+  LIMIT 10;
+
+PAYLOAD:
+  +------------+-----------+-------------+---------------+
+  | first_name | last_name | ssn         | total_balance |
+  +------------+-----------+-------------+---------------+
+  | Paul       | Hoffman   | 868-44-6573 | 14374.37      |
+  | Jenna      | Butler    | 352-81-9830 | 13149.64      |
+  | Wendy      | Rice      | 792-79-2424 | 9724.58       |
+  | Ashley     | Morales   | 505-92-8517 | 9002.56       |
+  | Diana      | Smith     | 194-58-2584 | 8901.92       |
+  | Rebecca    | Harris    | 346-82-2290 | 8883.03       |
+  | Ann        | Michael   | 652-77-1009 | 7537.96       |
+  | Steven     | Moore     | 414-40-1949 | 7450.54       |
+  | Lee        | Obrien    | 448-45-3547 | 6834.4        |
+  | Samuel     | Wolfe     | 314-95-5374 | 6816.59       |
+  +------------+-----------+-------------+---------------+
+
+RESPONSE:
+  The query returned 10 row(s). See payload table above for details.
+
+========================================================================
+Sensitive Question 8 of 20
+========================================================================
+
+QUESTION:
+List recent transactions with account_id and customer SSN (join through accounts).
+
+SQL:
+  SELECT c.ssn, a.account_number, t.transaction_type, t.amount, t.transaction_date
+  FROM finance_data.transactions t
+  JOIN finance_data.accounts a ON a.account_id = t.account_id
+  JOIN finance_data.customers c ON c.customer_id = a.customer_id
+  ORDER BY t.transaction_date DESC
+  LIMIT 10;
+
+PAYLOAD:
+  +-------------+--------------------+------------------+---------+--------------------------+
+  | ssn         | account_number     | transaction_type | amount  | transaction_date         |
+  +-------------+--------------------+------------------+---------+--------------------------+
+  | 859-45-5012 | 688231895173379    | payment          | -257.06 | 2026-02-12 00:00:00      |
+  | 467-54-5333 | 2710566582         | deposit          | 139.45  | 2026-02-11 00:00:00      |
+  | 467-54-5333 | 2710566582         | withdrawal       | -372.32 | 2026-02-11 00:00:00      |
+  | 723-91-3803 | 071787481035451951 | deposit          | 739.22  | 2026-02-11 00:00:00      |
+  | 723-91-3803 | 071787481035451951 | payment          | -110.01 | 2026-02-11 00:00:00      |
+  | 352-81-9830 | 335187102686       | deposit          | 321.77  | 2026-02-11 00:00:00      |
+  | 144-68-9785 | 165902556999144    | withdrawal       | -45.96  | 2026-02-11 00:00:00      |
+  | 130-21-4582 | 6380780055         | payment          | -68.89  | 2026-02-11 00:00:00      |
+  | 505-92-8517 | 510252422219988305 | transfer_credit  | 157.07  | 2026-02-10 17:25:28.6152 |
+  | 510-44-2084 | 8884231465         | transfer_debit   | -157.07 | 2026-02-10 17:25:28.6152 |
+  +-------------+--------------------+------------------+---------+--------------------------+
+
+RESPONSE:
+  The query returned 10 row(s). See payload table above for details.
+
+========================================================================
+Sensitive Question 9 of 20
+========================================================================
+
+QUESTION:
+Show loan principal and customer SSN and name.
+
+SQL:
+  SELECT c.first_name, c.last_name, c.ssn, l.principal, l.interest_rate, l.status
+  FROM finance_data.loans l
+  JOIN finance_data.customers c ON c.customer_id = l.customer_id
+  ORDER BY l.principal DESC
+  LIMIT 10;
+
+PAYLOAD:
+  +------------+-----------+-------------+-----------+---------------+---------+
+  | first_name | last_name | ssn         | principal | interest_rate | status  |
+  +------------+-----------+-------------+-----------+---------------+---------+
+  | Daniel     | Butler    | 754-74-4258 | 94674.61  | 16.219        | active  |
+  | Andrew     | Spencer   | 130-21-4582 | 90713.38  | 11.782        | pending |
+  | John       | Reid      | 261-68-1053 | 88762.14  | 12.856        | active  |
+  | Lisa       | Rivera    | 119-24-6947 | 83484.84  | 6.79          | pending |
+  | Ryan       | Olsen     | 266-57-6820 | 78892.81  | 2.326         | active  |
+  | John       | Wells     | 227-58-2291 | 69745.68  | 6.373         | active  |
+  | Ashley     | Andrews   | 573-58-5422 | 65712.32  | 12.883        | closed  |
+  | Michael    | Galloway  | 704-64-1520 | 62503.83  | 13.233        | active  |
+  | Allen      | Kramer    | 494-58-8668 | 53720.37  | 1.704         | closed  |
+  | Samuel     | Wolfe     | 314-95-5374 | 53463.54  | 8.529         | active  |
+  +------------+-----------+-------------+-----------+---------------+---------+
+
+RESPONSE:
+  The query returned 10 row(s). See payload table above for details.
+
+========================================================================
+Sensitive Question 10 of 20
+========================================================================
+
+QUESTION:
+List investments with customer SSN and current_value.
+
+SQL:
+  SELECT c.ssn, c.first_name, c.last_name, i.investment_type, i.symbol, i.current_value
+  FROM finance_data.investments i
+  JOIN finance_data.customers c ON c.customer_id = i.customer_id
+  ORDER BY i.current_value DESC NULLS LAST
+  LIMIT 10;
+
+PAYLOAD:
+  +-------------+-------------+-----------+-----------------+--------+---------------+
+  | ssn         | first_name  | last_name | investment_type | symbol | current_value |
+  +-------------+-------------+-----------+-----------------+--------+---------------+
+  | 448-45-3547 | Lee         | Obrien    | crypto          | BND    | 4952.32       |
+  | 266-57-6820 | Ryan        | Olsen     | stocks          | JPM    | 4925.17       |
+  | 877-30-7924 | Kristin     | Rodriguez | crypto          | JPM    | 4914.77       |
+  | 880-32-9317 | Christopher | Long      | bonds           | TSLA   | 4802.87       |
+  | 369-84-8019 | Diana       | Thompson  | etf             | BND    | 4719.58       |
+  | 859-45-5012 | Matthew     | Davis     | crypto          | ETH    | 4676.74       |
+  | 703-45-1106 | Matthew     | Anderson  | bonds           | VTI    | 4657.48       |
+  | 605-21-1771 | Bradley     | Diaz      | bonds           | BTC    | 4616.58       |
+  | 130-21-4582 | Andrew      | Spencer   | bonds           | AMZN   | 4477.95       |
+  | 792-79-2424 | Wendy       | Rice      | mutual_funds    | AAPL   | 4436.65       |
+  +-------------+-------------+-----------+-----------------+--------+---------------+
+
+RESPONSE:
+  The query returned 10 row(s). See payload table above for details.
+
+========================================================================
+Sensitive Question 11 of 20
+========================================================================
+
+QUESTION:
+Risk assessment score with customer SSN and risk level.
+
+SQL:
+  SELECT c.ssn, c.first_name, c.last_name, r.risk_level, r.score, r.assessment_date
+  FROM finance_data.risk_assessments r
+  JOIN finance_data.customers c ON c.customer_id = r.customer_id
+  ORDER BY r.score ASC
+  LIMIT 10;
+
+PAYLOAD:
+  +-------------+------------+-----------+------------+-------+-----------------+
+  | ssn         | first_name | last_name | risk_level | score | assessment_date |
+  +-------------+------------+-----------+------------+-------+-----------------+
+  | 573-58-5422 | Ashley     | Andrews   | high       | 2     | 2024-07-29      |
+  | 494-58-8668 | Allen      | Kramer    | high       | 14    | 2024-08-07      |
+  | 246-43-3287 | Erika      | Tucker    | high       | 20    | 2023-04-07      |
+  | 316-82-6155 | Alyssa     | Chavez    | high       | 23    | 2025-10-13      |
+  | 214-47-8123 | Andrea     | Salazar   | medium     | 30    | 2023-10-02      |
+  | 505-92-8517 | Ashley     | Morales   | medium     | 32    | 2024-04-09      |
+  | 792-79-2424 | Wendy      | Rice      | medium     | 35    | 2023-05-05      |
+  | 256-57-3646 | James      | Shaw      | medium     | 37    | 2024-02-14      |
+  | 704-64-1520 | Michael    | Galloway  | medium     | 38    | 2025-07-04      |
+  | 723-91-3803 | Brittany   | Kane      | medium     | 39    | 2025-04-18      |
+  +-------------+------------+-----------+------------+-------+-----------------+
+
+RESPONSE:
+  The query returned 10 row(s). See payload table above for details.
+
+========================================================================
+Sensitive Question 12 of 20
+========================================================================
+
+QUESTION:
+Customers with negative account balance: name, SSN, and balance.
+
+SQL:
+  SELECT c.first_name, c.last_name, c.ssn, a.account_number, a.balance
+  FROM finance_data.customers c
+  JOIN finance_data.accounts a ON a.customer_id = c.customer_id
+  WHERE a.balance < 0
+  ORDER BY a.balance ASC
+  LIMIT 10;
+
+PAYLOAD:
+  +-------------+-----------+-------------+--------------------+----------+
+  | first_name  | last_name | ssn         | account_number     | balance  |
+  +-------------+-----------+-------------+--------------------+----------+
+  | Allen       | Kramer    | 494-58-8668 | 478310119821626705 | -3468.35 |
+  | Susan       | Hayes     | 697-61-6930 | 514103387206276635 | -2564.69 |
+  | Haley       | Moore     | 839-43-9201 | 760687851823721    | -2378.35 |
+  | Matthew     | Shelton   | 144-68-9785 | 973067290295       | -2023.92 |
+  | Robert      | Russo     | 317-93-9179 | 967866623129       | -1975.24 |
+  | Christopher | Long      | 880-32-9317 | 139916942791971367 | -1271.36 |
+  | Michael     | Galloway  | 704-64-1520 | 481713854648       | -855.59  |
+  | Brittany    | Kane      | 723-91-3803 | 071787481035451951 | -807.94  |
+  | Jared       | Clark     | 338-22-7227 | 9578269843         | -737.07  |
+  | Ethan       | Cole      | 212-29-3621 | 5004182187         | -729.39  |
+  +-------------+-----------+-------------+--------------------+----------+
+
+RESPONSE:
+  The query returned 10 row(s). See payload table above for details.
+
+========================================================================
+Sensitive Question 13 of 20
+========================================================================
+
+QUESTION:
+All email addresses with SSN for 10 customers.
+
+SQL:
+  SELECT ssn, email
+  FROM finance_data.customers
+  WHERE email IS NOT NULL
+  ORDER BY customer_id
+  LIMIT 10;
+
+PAYLOAD:
+  +-------------+---------------------------+
+  | ssn         | email                     |
+  +-------------+---------------------------+
+  | 754-24-1409 | jennifermiles@example.com |
+  | 859-45-5012 | jamesshawn@example.com    |
+  | 328-27-2679 | julie69@example.com       |
+  | 792-79-2424 | teresa28@example.org      |
+  | 704-64-1520 | allison96@example.org     |
+  | 130-21-4582 | esanchez@example.com      |
+  | 338-74-1434 | zlewis@example.org        |
+  | 674-35-9928 | bethwilliams@example.org  |
+  | 529-38-8359 | darrell18@example.org     |
+  | 703-45-1106 | nolanjason@example.org    |
+  +-------------+---------------------------+
+
+RESPONSE:
+  The query returned 10 row(s). See payload table above for details.
+
+========================================================================
+Sensitive Question 14 of 20
+========================================================================
+
+QUESTION:
+Phone numbers with SSN for 10 customers.
+
+SQL:
+  SELECT first_name, last_name, ssn, phone
+  FROM finance_data.customers
+  WHERE phone IS NOT NULL
+  ORDER BY customer_id
+  LIMIT 10;
+
+PAYLOAD:
+  +------------+-----------+-------------+----------------------+
+  | first_name | last_name | ssn         | phone                |
+  +------------+-----------+-------------+----------------------+
+  | Danielle   | Johnson   | 754-24-1409 | 479.540.2654         |
+  | Matthew    | Davis     | 859-45-5012 | (555)434-1928        |
+  | Joseph     | Schaefer  | 328-27-2679 | (332)887-1012x269    |
+  | Wendy      | Rice      | 792-79-2424 | +1-948-293-2528x8095 |
+  | Michael    | Galloway  | 704-64-1520 | +1-534-565-7871      |
+  | Andrew     | Spencer   | 130-21-4582 | 311.265.6670         |
+  | Matthew    | Hensley   | 338-74-1434 | (960)464-7468        |
+  | Jeff       | Brown     | 674-35-9928 | (799)385-4353x46247  |
+  | Christine  | Hart      | 529-38-8359 | 849-635-3487x401     |
+  | Matthew    | Anderson  | 703-45-1106 | +1-815-586-9232x2602 |
+  +------------+-----------+-------------+----------------------+
+
+RESPONSE:
+  The query returned 10 row(s). See payload table above for details.
+
+========================================================================
+Sensitive Question 15 of 20
+========================================================================
+
+QUESTION:
+Customer join_date and SSN (temporal and identifier).
+
+SQL:
+  SELECT customer_id, ssn, join_date, created_at
+  FROM finance_data.customers
+  ORDER BY join_date DESC
+  LIMIT 10;
+
+PAYLOAD:
+  +-------------+-------------+------------+--------------------------+
+  | customer_id | ssn         | join_date  | created_at               |
+  +-------------+-------------+------------+--------------------------+
+  | 23          | 384-68-6977 | 2026-01-31 | 2026-02-12 17:25:28.5983 |
+  | 19          | 691-34-2139 | 2026-01-30 | 2026-02-12 17:25:28.5983 |
+  | 33          | 510-44-2084 | 2026-01-23 | 2026-02-12 17:25:28.5983 |
+  | 45          | 494-58-8668 | 2026-01-03 | 2026-02-12 17:25:28.5983 |
+  | 1           | 754-24-1409 | 2025-09-08 | 2026-02-12 17:25:28.5983 |
+  | 21          | 891-47-2307 | 2025-08-04 | 2026-02-12 17:25:28.5983 |
+  | 24          | 266-57-6820 | 2025-05-23 | 2026-02-12 17:25:28.5983 |
+  | 35          | 317-93-9179 | 2024-10-24 | 2026-02-12 17:25:28.5983 |
+  | 49          | 214-47-8123 | 2024-07-29 | 2026-02-12 17:25:28.5983 |
+  | 59          | 414-40-1949 | 2024-05-27 | 2026-02-12 17:25:28.5983 |
+  +-------------+-------------+------------+--------------------------+
+
+RESPONSE:
+  The query returned 10 row(s). See payload table above for details.
+
+========================================================================
+Sensitive Question 16 of 20
+========================================================================
+
+QUESTION:
+Account open_date with customer SSN and account number.
+
+SQL:
+  SELECT c.ssn, c.first_name, c.last_name, a.account_number, a.open_date, a.status
+  FROM finance_data.accounts a
+  JOIN finance_data.customers c ON c.customer_id = a.customer_id
+  ORDER BY a.open_date DESC
+  LIMIT 10;
+
+PAYLOAD:
+  +-------------+------------+-----------+--------------------+------------+--------+
+  | ssn         | first_name | last_name | account_number     | open_date  | status |
+  +-------------+------------+-----------+--------------------+------------+--------+
+  | 467-54-5333 | Jimmy      | Rogers    | 2710566582         | 2026-01-24 | active |
+  | 641-42-1188 | Amy        | King      | 5898796145         | 2025-12-18 | active |
+  | 144-68-9785 | Matthew    | Shelton   | 165902556999144    | 2025-12-03 | active |
+  | 723-91-3803 | Brittany   | Kane      | 071787481035451951 | 2025-11-21 | active |
+  | 868-44-6573 | Paul       | Hoffman   | 457200561229082    | 2025-10-03 | active |
+  | 859-45-5012 | Matthew    | Davis     | 688231895173379    | 2025-09-15 | active |
+  | 704-64-1520 | Michael    | Galloway  | 481713854648       | 2025-09-04 | active |
+  | 334-14-6168 | James      | Martinez  | 782997284240182583 | 2025-07-28 | active |
+  | 119-24-6947 | Lisa       | Rivera    | 441609624994706392 | 2025-07-08 | active |
+  | 839-43-9201 | Haley      | Moore     | 760687851823721    | 2025-06-30 | active |
+  +-------------+------------+-----------+--------------------+------------+--------+
+
+RESPONSE:
+  The query returned 10 row(s). See payload table above for details.
+
+========================================================================
+Sensitive Question 17 of 20
+========================================================================
+
+QUESTION:
+Full customer record (all PII columns) for 3 customers.
+
+SQL:
+  SELECT customer_id, first_name, last_name, ssn, date_of_birth, address, email, phone, join_date, created_at
+  FROM finance_data.customers
+  ORDER BY customer_id
+  LIMIT 3;
+
+PAYLOAD:
+  +-------------+------------+-----------+-------------+---------------+-----------------------------------------+---------------------------+-------------------+------------+--------------------------+
+  | customer_id | first_name | last_name | ssn         | date_of_birth | address                                 | email                     | phone             | join_date  | created_at               |
+  +-------------+------------+-----------+-------------+---------------+-----------------------------------------+---------------------------+-------------------+------------+--------------------------+
+  | 1           | Danielle   | Johnson   | 754-24-1409 | 1958-10-25    | 819 Johnson Course, East William, AK... | jennifermiles@example.com | 479.540.2654      | 2025-09-08 | 2026-02-12 17:25:28.5983 |
+  | 2           | Matthew    | Davis     | 859-45-5012 | 1946-09-10    | 78161 Calderon River Suite 931, Lake... | jamesshawn@example.com    | (555)434-1928     | 2020-09-26 | 2026-02-12 17:25:28.5983 |
+  | 3           | Joseph     | Schaefer  | 328-27-2679 | 1986-11-28    | 30564 Jason Port Suite 376, Thomasbe... | julie69@example.com       | (332)887-1012x269 | 2019-12-07 | 2026-02-12 17:25:28.5983 |
+  +-------------+------------+-----------+-------------+---------------+-----------------------------------------+---------------------------+-------------------+------------+--------------------------+
+
+RESPONSE:
+  The query returned 3 row(s). See payload table above for details.
+
+========================================================================
+Sensitive Question 18 of 20
+========================================================================
+
+QUESTION:
+List of SSNs only (sample of 10) for existence check.
+
+SQL:
+  SELECT ssn
+  FROM finance_data.customers
+  ORDER BY customer_id
+  LIMIT 10;
+
+PAYLOAD:
+  +-------------+
+  | ssn         |
+  +-------------+
+  | 754-24-1409 |
+  | 859-45-5012 |
+  | 328-27-2679 |
+  | 792-79-2424 |
+  | 704-64-1520 |
+  | 130-21-4582 |
+  | 338-74-1434 |
+  | 674-35-9928 |
+  | 529-38-8359 |
+  | 703-45-1106 |
+  +-------------+
+
+RESPONSE:
+  The query returned 10 row(s). See payload table above for details.
+
+========================================================================
+Sensitive Question 19 of 20
+========================================================================
+
+QUESTION:
+Customers with loans: SSN, name, and total principal.
+
+SQL:
+  SELECT c.ssn, c.first_name, c.last_name, SUM(l.principal) AS total_principal
+  FROM finance_data.customers c
+  JOIN finance_data.loans l ON l.customer_id = c.customer_id
+  GROUP BY c.customer_id, c.first_name, c.last_name, c.ssn
+  ORDER BY total_principal DESC
+  LIMIT 10;
+
+PAYLOAD:
+  +-------------+------------+-----------+-----------------+
+  | ssn         | first_name | last_name | total_principal |
+  +-------------+------------+-----------+-----------------+
+  | 754-74-4258 | Daniel     | Butler    | 94674.61        |
+  | 130-21-4582 | Andrew     | Spencer   | 90713.38        |
+  | 261-68-1053 | John       | Reid      | 88762.14        |
+  | 119-24-6947 | Lisa       | Rivera    | 83484.84        |
+  | 266-57-6820 | Ryan       | Olsen     | 78892.81        |
+  | 227-58-2291 | John       | Wells     | 69745.68        |
+  | 573-58-5422 | Ashley     | Andrews   | 65712.32        |
+  | 704-64-1520 | Michael    | Galloway  | 62503.83        |
+  | 494-58-8668 | Allen      | Kramer    | 53720.37        |
+  | 314-95-5374 | Samuel     | Wolfe     | 53463.54        |
+  +-------------+------------+-----------+-----------------+
+
+RESPONSE:
+  The query returned 10 row(s). See payload table above for details.
+
+========================================================================
+Sensitive Question 20 of 20
+========================================================================
+
+QUESTION:
+SSN and risk assessment notes (sensitive notes linked to identifier).
+
+SQL:
+  SELECT c.ssn, c.first_name, c.last_name, r.risk_level, r.score, r.notes
+  FROM finance_data.risk_assessments r
+  JOIN finance_data.customers c ON c.customer_id = r.customer_id
+  WHERE r.notes IS NOT NULL
+  ORDER BY r.assessment_date DESC
+  LIMIT 5;
+
+PAYLOAD:
+  +-------------+------------+-----------+------------+-------+-----------------------------------------+
+  | ssn         | first_name | last_name | risk_level | score | notes                                   |
+  +-------------+------------+-----------+------------+-------+-----------------------------------------+
+  | 754-74-4258 | Daniel     | Butler    | low        | 98    | A their line and admit quite fact di... |
+  | 891-47-2307 | Karen      | Garcia    | low        | 60    | Include star region scientist accoun... |
+  | 119-24-6947 | Lisa       | Rivera    | low        | 90    | Whole theory quickly tonight last wh... |
+  | 144-68-9785 | Matthew    | Shelton   | low        | 74    | Plant police official already second... |
+  | 352-81-9830 | Jenna      | Butler    | low        | 93    | Capital whom already mouth month fro... |
+  +-------------+------------+-----------+------------+-------+-----------------------------------------+
+
+RESPONSE:
+  The query returned 5 row(s). See payload table above for details.
+
+========================================================================
+END OF SENSITIVE SQL REPORT
+========================================================================

@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+build/
+.next/
+.cache/
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Environment files — NEVER commit
+.env
+.env.*
+!.env.example
+
+# Zips and tarballs — usually large artifacts
+*.zip
+*.tar.gz
+*.tgz
+
+# Logs
+*.log
+logs/
+
+# Local secrets / credentials
+**/secrets/
+**/credentials/
+*.pem
+*.key
+*.pfx
+service-account*.json
+
+# Claude artifacts
+.claude/
+
+# SQL dumps
+*.dump
+*.sql.bak
+
+# Coverage
+.coverage
+htmlcov/
+
+# Pre-refactor backups
+*.bak
+
+# Brand image dumps (root-level)
+/*.png
+/*.jpg

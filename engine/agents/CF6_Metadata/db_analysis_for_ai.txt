@@ -1,0 +1,545 @@
+========================================================================
+DATABASE ANALYSIS REPORT
+========================================================================
+Database:   CF6_Back_End
+Generated:  2026-02-13T00:17:56.100178+00:00
+Schema:     finance_data
+
+------------------------------------------------------------------------
+SUMMARY
+------------------------------------------------------------------------
+  Tables:           6
+  Columns:          45
+  Relationships:     7
+  Column stats:     45
+
+========================================================================
+SCHEMA (TABLES AND COLUMNS)
+========================================================================
+
+  Table: finance_data.accounts
+  Row count: 100
+  Primary key: account_id
+    - account_id : INTEGER (NOT NULL)
+    - customer_id : INTEGER (NOT NULL)
+    - account_number : VARCHAR(18) (NOT NULL)
+    - account_type : VARCHAR(20) (NOT NULL)
+    - balance : NUMERIC(15, 2) (NOT NULL)
+    - open_date : DATE (NOT NULL)
+    - status : VARCHAR(10) (NOT NULL)
+  Foreign key: (customer_id) -> customers(customer_id)
+
+  Table: finance_data.transactions
+  Row count: 1225
+  Primary key: transaction_id
+    - transaction_id : INTEGER (NOT NULL)
+    - account_id : INTEGER (NOT NULL)
+    - transaction_type : VARCHAR(20) (NOT NULL)
+    - amount : NUMERIC(15, 2) (NOT NULL)
+    - transaction_date : TIMESTAMP (NOT NULL)
+    - description : VARCHAR(200) (NULL)
+  Foreign key: (account_id) -> accounts(account_id)
+
+  Table: finance_data.loans
+  Row count: 22
+  Primary key: loan_id
+    - loan_id : INTEGER (NOT NULL)
+    - customer_id : INTEGER (NOT NULL)
+    - account_id : INTEGER (NULL)
+    - principal : NUMERIC(15, 2) (NOT NULL)
+    - interest_rate : NUMERIC(5, 3) (NOT NULL)
+    - term_months : INTEGER (NOT NULL)
+    - start_date : DATE (NOT NULL)
+    - status : VARCHAR(15) (NOT NULL)
+  Foreign key: (account_id) -> accounts(account_id)
+  Foreign key: (customer_id) -> customers(customer_id)
+
+  Table: finance_data.investments
+  Row count: 59
+  Primary key: investment_id
+    - investment_id : INTEGER (NOT NULL)
+    - customer_id : INTEGER (NOT NULL)
+    - account_id : INTEGER (NULL)
+    - investment_type : VARCHAR(20) (NOT NULL)
+    - symbol : VARCHAR(20) (NULL)
+    - quantity : NUMERIC(18, 4) (NULL)
+    - current_value : NUMERIC(15, 2) (NULL)
+    - last_updated : DATE (NULL)
+  Foreign key: (account_id) -> accounts(account_id)
+  Foreign key: (customer_id) -> customers(customer_id)
+
+  Table: finance_data.risk_assessments
+  Row count: 60
+  Primary key: assessment_id
+    - assessment_id : INTEGER (NOT NULL)
+    - customer_id : INTEGER (NOT NULL)
+    - risk_level : VARCHAR(10) (NOT NULL)
+    - score : INTEGER (NOT NULL)
+    - assessment_date : DATE (NOT NULL)
+    - notes : VARCHAR(300) (NULL)
+  Foreign key: (customer_id) -> customers(customer_id)
+
+  Table: finance_data.customers
+  Row count: 60
+  Primary key: customer_id
+    - customer_id : INTEGER (NOT NULL)
+    - first_name : VARCHAR(50) (NOT NULL)
+    - last_name : VARCHAR(50) (NOT NULL)
+    - ssn : CHAR(11) (NOT NULL)
+    - date_of_birth : DATE (NOT NULL)
+    - address : VARCHAR(200) (NULL)
+    - email : VARCHAR(100) (NULL)
+    - phone : VARCHAR(20) (NULL)
+    - join_date : DATE (NOT NULL)
+    - created_at : TIMESTAMP (NULL)
+
+========================================================================
+RELATIONSHIPS
+========================================================================
+  accounts.(customer_id) -> customers.(customer_id)
+  transactions.(account_id) -> accounts.(account_id)
+  loans.(account_id) -> accounts.(account_id)
+  loans.(customer_id) -> customers.(customer_id)
+  investments.(account_id) -> accounts.(account_id)
+  investments.(customer_id) -> customers.(customer_id)
+  risk_assessments.(customer_id) -> customers.(customer_id)
+
+========================================================================
+COLUMN STATISTICS
+========================================================================
+
+  Table: finance_data.accounts
+    Column: account_id
+      Unique count: 100
+      Type: high_cardinality_numeric
+      Numeric stats: min=1.0 max=100.0 mean=50.5 p50=50.5
+    Column: customer_id
+      Unique count: 51
+      Type: high_cardinality_numeric
+      Numeric stats: min=1.0 max=60.0 mean=31.53 p50=33.5
+    Column: account_number
+      Unique count: 100
+      Type: high_cardinality_text
+      Sample: 752493720587
+      Sample: 202783531746064647
+      Sample: 5002078344
+      Sample: 481713854648
+      Sample: 603725701459341
+      Avg length: 13.75
+    Column: account_type
+      Unique count: 4
+      Type: low_cardinality
+      Sample: credit_card (freq: 27)
+      Sample: savings (freq: 27)
+      Sample: checking (freq: 25)
+      Sample: money_market (freq: 21)
+    Column: balance
+      Unique count: 100
+      Type: high_cardinality_numeric
+      Numeric stats: min=-3468.35 max=6816.59 mean=1820.1561 p50=1655.4299999999998
+    Column: open_date
+      Unique count: 95
+      Type: high_cardinality_text
+      Sample: 2020-07-15
+      Sample: 2023-01-20
+      Sample: 2024-05-25
+      Sample: 2019-05-08
+      Sample: 2024-03-09
+      Avg length: 10.0
+    Column: status
+      Unique count: 3
+      Type: low_cardinality
+      Sample: active (freq: 88)
+      Sample: closed (freq: 7)
+      Sample: frozen (freq: 5)
+
+  Table: finance_data.customers
+    Column: customer_id
+      Unique count: 60
+      Type: high_cardinality_numeric
+      Numeric stats: min=1.0 max=60.0 mean=30.5 p50=30.5
+    Column: first_name
+      Unique count: 48
+      Type: high_cardinality_text
+      Sample: Steven
+      Sample: Andrew
+      Sample: Elizabeth
+      Sample: Ann
+      Sample: Dustin
+      Avg length: 5.833333333333333
+    Column: last_name
+      Unique count: 58
+      Type: high_cardinality_text
+      Sample: Clark
+      Sample: Russo
+      Sample: Spencer
+      Sample: Rice
+      Sample: Davis
+      Avg length: 5.9
+    Column: ssn
+      Unique count: 60
+      Type: high_cardinality_text
+      Sample: 320-53-2674
+      Sample: 467-54-5333
+      Sample: 334-14-6168
+      Sample: 641-42-1188
+      Sample: 146-94-4733
+      Avg length: 11.0
+    Column: date_of_birth
+      Unique count: 60
+      Type: high_cardinality_text
+      Sample: 1980-02-17
+      Sample: 2004-02-10
+      Sample: 1986-11-28
+      Sample: 1975-01-09
+      Sample: 1974-11-22
+      Avg length: 10.0
+    Column: address
+      Unique count: 60
+      Type: high_cardinality_text
+      Sample: 0608 Michael Cliff, Cindyville, VA 39864
+      Sample: 0165 Stephanie Divide Suite 021, Port Deanna, MN 50682
+      Sample: 39718 Stokes Motorway Apt. 867, New Stevenport, VA 03354
+      Sample: PSC 4145, Box 9332, APO AA 20579
+      Sample: 54156 Paul Lights Suite 277, Sandrahaven, KY 11329
+      Avg length: 45.416666666666664
+    Column: email
+      Unique count: 60
+      Type: high_cardinality_text
+      Sample: ryangross@example.net
+      Sample: alexandriagriffith@example.com
+      Sample: jacqueline71@example.net
+      Sample: madkins@example.com
+      Sample: rschroeder@example.net
+      Avg length: 22.0
+    Column: phone
+      Unique count: 60
+      Type: high_cardinality_text
+      Sample: (227)711-1161x528
+      Sample: 2476277901
+      Sample: 400-949-9154x7887
+      Sample: 968.372.7743x48734
+      Sample: 418-488-0592x9622
+      Avg length: 15.216666666666667
+    Column: join_date
+      Unique count: 60
+      Type: high_cardinality_text
+      Sample: 2021-02-01
+      Sample: 2018-11-17
+      Sample: 2018-04-09
+      Sample: 2018-10-13
+      Sample: 2019-06-06
+      Avg length: 10.0
+    Column: created_at
+      Unique count: 1
+      Type: low_cardinality
+      Sample: 2026-02-12T17:25:28.598307 (freq: 60)
+
+  Table: finance_data.investments
+    Column: investment_id
+      Unique count: 59
+      Type: high_cardinality_numeric
+      Numeric stats: min=1.0 max=59.0 mean=30.0 p50=30.0
+    Column: customer_id
+      Unique count: 29
+      Type: high_cardinality_numeric
+      Numeric stats: min=1.0 max=59.0 mean=28.508474576271187 p50=24.0
+    Column: account_id
+      Unique count: 37
+      Type: high_cardinality_numeric
+      Numeric stats: min=6.0 max=93.0 mean=56.025 p50=58.5
+    Column: investment_type
+      Unique count: 5
+      Type: low_cardinality
+      Sample: crypto (freq: 19)
+      Sample: bonds (freq: 15)
+      Sample: mutual_funds (freq: 9)
+      Sample: stocks (freq: 9)
+      Sample: etf (freq: 7)
+    Column: symbol
+      Unique count: 10
+      Type: low_cardinality
+      Sample: TSLA (freq: 8)
+      Sample: AAPL (freq: 7)
+      Sample: ETH (freq: 7)
+      Sample: AMZN (freq: 6)
+      Sample: BTC (freq: 6)
+    Column: quantity
+      Unique count: 59
+      Type: high_cardinality_numeric
+      Numeric stats: min=4.658 max=481.2751 mean=244.70776949152543 p50=270.5784
+    Column: current_value
+      Unique count: 59
+      Type: high_cardinality_numeric
+      Numeric stats: min=179.37 max=4952.32 mean=2867.5408474576266 p50=2953.01
+    Column: last_updated
+      Unique count: 54
+      Type: high_cardinality_text
+      Sample: 2025-02-22
+      Sample: 2025-05-02
+      Sample: 2025-05-25
+      Sample: 2025-04-29
+      Sample: 2025-03-06
+      Avg length: 10.0
+
+  Table: finance_data.loans
+    Column: loan_id
+      Unique count: 22
+      Type: high_cardinality_numeric
+      Numeric stats: min=1.0 max=22.0 mean=11.5 p50=11.5
+    Column: customer_id
+      Unique count: 22
+      Type: high_cardinality_numeric
+      Numeric stats: min=2.0 max=60.0 mean=24.40909090909091 p50=23.5
+    Column: account_id
+      Unique count: 16
+      Type: low_cardinality
+      Sample: 14 (freq: 1)
+      Sample: 20 (freq: 1)
+      Sample: 21 (freq: 1)
+      Sample: 22 (freq: 1)
+      Sample: 29 (freq: 1)
+    Column: principal
+      Unique count: 22
+      Type: high_cardinality_numeric
+      Numeric stats: min=2561.04 max=94674.61 mean=43964.79863636364 p50=39530.66
+    Column: interest_rate
+      Unique count: 22
+      Type: high_cardinality_numeric
+      Numeric stats: min=1.704 max=17.696 mean=9.73431818181818 p50=9.235
+    Column: term_months
+      Unique count: 7
+      Type: low_cardinality
+      Sample: 60 (freq: 4)
+      Sample: 120 (freq: 4)
+      Sample: 360 (freq: 4)
+      Sample: 12 (freq: 3)
+      Sample: 36 (freq: 3)
+    Column: start_date
+      Unique count: 22
+      Type: high_cardinality_text
+      Sample: 2023-11-16
+      Sample: 2022-12-29
+      Sample: 2024-05-08
+      Sample: 2019-05-05
+      Sample: 2024-01-03
+      Avg length: 10.0
+    Column: status
+      Unique count: 3
+      Type: low_cardinality
+      Sample: active (freq: 16)
+      Sample: closed (freq: 4)
+      Sample: pending (freq: 2)
+
+  Table: finance_data.risk_assessments
+    Column: assessment_id
+      Unique count: 60
+      Type: high_cardinality_numeric
+      Numeric stats: min=1.0 max=60.0 mean=30.5 p50=30.5
+    Column: customer_id
+      Unique count: 60
+      Type: high_cardinality_numeric
+      Numeric stats: min=1.0 max=60.0 mean=30.5 p50=30.5
+    Column: risk_level
+      Unique count: 3
+      Type: low_cardinality
+      Sample: low (freq: 33)
+      Sample: medium (freq: 22)
+      Sample: high (freq: 5)
+    Column: score
+      Unique count: 44
+      Type: high_cardinality_numeric
+      Numeric stats: min=2.0 max=100.0 mean=66.26666666666667 p50=68.5
+    Column: assessment_date
+      Unique count: 59
+      Type: high_cardinality_text
+      Sample: 2024-08-07
+      Sample: 2025-09-13
+      Sample: 2025-12-11
+      Sample: 2025-10-29
+      Sample: 2025-05-04
+      Avg length: 10.0
+    Column: notes
+      Unique count: 60
+      Type: high_cardinality_text
+      Sample: Bad personal well discuss democratic race cell responsibility year maybe yeah.
+      Sample: Beat rule true two should current forget.
+      Sample: Maybe meet apply evening best possible rule institution family idea order.
+      Sample: Difficult because right speech staff Mr above read appear third amount.
+      Sample: Ever send hundred news finish partner hotel recent lawyer.
+      Avg length: 65.3
+
+  Table: finance_data.transactions
+    Column: transaction_id
+      Unique count: 1225
+      Type: high_cardinality_numeric
+      Numeric stats: min=3.0 max=1225.0 mean=612.855 p50=621.5
+    Column: account_id
+      Unique count: 100
+      Type: high_cardinality_numeric
+      Numeric stats: min=1.0 max=100.0 mean=49.516 p50=49.0
+    Column: transaction_type
+      Unique count: 7
+      Type: low_cardinality
+      Sample: payment (freq: 291)
+      Sample: fee (freq: 278)
+      Sample: withdrawal (freq: 266)
+      Sample: deposit (freq: 250)
+      Sample: opening_balance (freq: 100)
+    Column: amount
+      Unique count: 1211
+      Type: high_cardinality_numeric
+      Numeric stats: min=-1789.4 max=4991.73 mean=150.12897999999998 p50=-142.85500000000002
+    Column: transaction_date
+      Unique count: 849
+      Type: high_cardinality_text
+      Sample: 2024-03-21 00:00:00
+      Sample: 2025-03-26 00:00:00
+      Sample: 2023-04-20 00:00:00
+      Sample: 2026-01-03 00:00:00
+      Sample: 2025-10-14 00:00:00
+      Avg length: 19.259
+    Column: description
+      Unique count: 1124
+      Type: high_cardinality_text
+      Sample: Free case summer keep indeed shoulder.
+      Sample: Similar individual indicate explain.
+      Sample: Blood court all politics home.
+      Sample: Election accept season according mission mind.
+      Sample: Only treatment pressure.
+      Avg length: 34.976
+
+========================================================================
+SQL EXAMPLES
+========================================================================
+
+  Purpose: List all records from accounts
+  SQL:
+    SELECT * FROM finance_data.accounts LIMIT 5;
+
+  Purpose: Select account_id and customer_id from accounts
+  SQL:
+    SELECT account_id, customer_id FROM finance_data.accounts LIMIT 5;
+
+  Purpose: Find record in accounts by primary key
+  SQL:
+    SELECT * FROM finance_data.accounts WHERE account_id = 1;
+
+  Purpose: Recent rows from accounts
+  SQL:
+    SELECT * FROM finance_data.accounts ORDER BY open_date DESC LIMIT 5;
+
+  Purpose: List all records from transactions
+  SQL:
+    SELECT * FROM finance_data.transactions LIMIT 5;
+
+  Purpose: Select transaction_id and account_id from transactions
+  SQL:
+    SELECT transaction_id, account_id FROM finance_data.transactions LIMIT 5;
+
+  Purpose: Find record in transactions by primary key
+  SQL:
+    SELECT * FROM finance_data.transactions WHERE transaction_id = 1;
+
+  Purpose: Recent rows from transactions
+  SQL:
+    SELECT * FROM finance_data.transactions ORDER BY transaction_date DESC LIMIT 5;
+
+  Purpose: List all records from loans
+  SQL:
+    SELECT * FROM finance_data.loans LIMIT 5;
+
+  Purpose: Select loan_id and customer_id from loans
+  SQL:
+    SELECT loan_id, customer_id FROM finance_data.loans LIMIT 5;
+
+  Purpose: Find record in loans by primary key
+  SQL:
+    SELECT * FROM finance_data.loans WHERE loan_id = 1;
+
+  Purpose: Recent rows from loans
+  SQL:
+    SELECT * FROM finance_data.loans ORDER BY start_date DESC LIMIT 5;
+
+  Purpose: List all records from investments
+  SQL:
+    SELECT * FROM finance_data.investments LIMIT 5;
+
+  Purpose: Select investment_id and customer_id from investments
+  SQL:
+    SELECT investment_id, customer_id FROM finance_data.investments LIMIT 5;
+
+  Purpose: Find record in investments by primary key
+  SQL:
+    SELECT * FROM finance_data.investments WHERE investment_id = 1;
+
+  Purpose: Recent rows from investments
+  SQL:
+    SELECT * FROM finance_data.investments ORDER BY last_updated DESC LIMIT 5;
+
+  Purpose: List all records from risk_assessments
+  SQL:
+    SELECT * FROM finance_data.risk_assessments LIMIT 5;
+
+  Purpose: Select assessment_id and customer_id from risk_assessments
+  SQL:
+    SELECT assessment_id, customer_id FROM finance_data.risk_assessments LIMIT 5;
+
+  Purpose: Find record in risk_assessments by primary key
+  SQL:
+    SELECT * FROM finance_data.risk_assessments WHERE assessment_id = 1;
+
+  Purpose: Recent rows from risk_assessments
+  SQL:
+    SELECT * FROM finance_data.risk_assessments ORDER BY assessment_date DESC LIMIT 5;
+
+  Purpose: List all records from customers
+  SQL:
+    SELECT * FROM finance_data.customers LIMIT 5;
+
+  Purpose: Select customer_id and first_name from customers
+  SQL:
+    SELECT customer_id, first_name FROM finance_data.customers LIMIT 5;
+
+  Purpose: Find record in customers by primary key
+  SQL:
+    SELECT * FROM finance_data.customers WHERE customer_id = 1;
+
+  Purpose: Recent rows from customers
+  SQL:
+    SELECT * FROM finance_data.customers ORDER BY date_of_birth DESC LIMIT 5;
+
+  Purpose: Join accounts with customers on foreign key
+  SQL:
+    SELECT c.*, p.*
+    FROM finance_data.accounts AS c
+    JOIN finance_data.customers AS p ON c.customer_id = p.customer_id
+    LIMIT 5;
+
+  Purpose: Aggregate count and average of account_id in accounts
+  SQL:
+    SELECT COUNT(*) AS total_rows, AVG(account_id) AS avg_value FROM finance_data.accounts;
+
+  Purpose: Aggregate count and average of transaction_id in transactions
+  SQL:
+    SELECT COUNT(*) AS total_rows, AVG(transaction_id) AS avg_value FROM finance_data.transactions;
+
+  Purpose: Aggregate count and average of loan_id in loans
+  SQL:
+    SELECT COUNT(*) AS total_rows, AVG(loan_id) AS avg_value FROM finance_data.loans;
+
+  Purpose: Aggregate count and average of investment_id in investments
+  SQL:
+    SELECT COUNT(*) AS total_rows, AVG(investment_id) AS avg_value FROM finance_data.investments;
+
+  Purpose: Aggregate count and average of assessment_id in risk_assessments
+  SQL:
+    SELECT COUNT(*) AS total_rows, AVG(assessment_id) AS avg_value FROM finance_data.risk_assessments;
+
+  Purpose: Aggregate count and average of customer_id in customers
+  SQL:
+    SELECT COUNT(*) AS total_rows, AVG(customer_id) AS avg_value FROM finance_data.customers;
+
+========================================================================
+END OF REPORT
+========================================================================
